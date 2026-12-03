@@ -19,7 +19,7 @@ def parse_swedish_month(val):
     if not month:
         return pd.NaT
     year = int(y_str) + 2000 if len(y_str) == 2 else int(y_str)
-    return pd.Timestamp(f"{year}-{month}-01")
+    return pd.Timestamp(f"{year}-{month}")
 
 data_dir = Path("B_analys_AA")
 area_files = sorted(data_dir.glob("Svensk Mäklarstatistik Bostadsrätter *.xlsx"))
