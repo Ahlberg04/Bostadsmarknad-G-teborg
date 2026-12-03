@@ -41,6 +41,7 @@ for file_path in area_files:
     frames.append(df[["area", "date", "kr_per_kvm", "antal_forsaljningar", "post_april_2026"]])
 
 monthly_df = pd.concat(frames, ignore_index=True).sort_values(["area", "date"])
+monthly_df["date"] = monthly_df["date"].dt.strftime("%Y-%m")
 
 Path("data").mkdir(exist_ok=True)
 with sqlite3.connect("data/gbg_housing.db") as conn:
